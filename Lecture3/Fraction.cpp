@@ -43,21 +43,31 @@ public:
         Fraction totalNumber1;
         totalNumber1.denominator = this->denominator * num.denominator;
         totalNumber1.numerator = this->numerator * num.numerator;
-
     
         return totalNumber1;
     }
+
+      Fraction operator* (Fraction num)
+    {
+        Fraction totalNumber1;
+        totalNumber1.denominator = this->denominator * num.denominator;
+        totalNumber1.numerator = this->numerator * num.numerator;
+    
+        return totalNumber1;
+    }
+
+
 
     Fraction Add(Fraction num)
     {
 
         Fraction toalNumber1;
         toalNumber1.denominator = this->denominator * num.denominator;
-
         toalNumber1.numerator = (this->denominator * num.numerator) + (num.denominator * this->numerator);
 
         return toalNumber1;
     }
+
 
     Fraction operator++()
     {
@@ -96,5 +106,11 @@ int main()
 
     Fraction num3(5, 15);
     bool check = num3 == num2;
-    cout << check;
+    cout << check<<endl;
+
+    Fraction num4(10,12);
+    Fraction num5(6,4);
+
+   
+
 }
