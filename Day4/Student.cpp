@@ -38,9 +38,10 @@ public:
         grade = _grade;
     }
 
-    int getGrade()
+    int* getGrade()
     {
-        return *grade;
+       // return *grade; //returns the ointer thats only on the 1st grade
+        return grade;
     }
 
     static void setTotalStudents(int _totalStudents)
@@ -53,8 +54,7 @@ public:
         return totalStudents;
     }
 
-    Student() : Student("Not Found ", 0, nullptr) {}
-
+  
     Student(string _name) : Student(_name, 0, nullptr) {}
 
     Student(string _name, int _age) : Student(_name, _age, nullptr) {}
@@ -79,8 +79,8 @@ public:
     {
         name = _name;
         age = _age;
-        totalStudents++;
-
+       
+ ++totalStudents;
         grade = new int[3];
         if (_grade)
         {
@@ -135,7 +135,7 @@ public:
 
     ~Student()
     {
-        totalStudents--;
+        --totalStudents;
         delete[] grade;
     }
 };
@@ -182,17 +182,16 @@ int main()
 
     int mygrades[3] = {77, 88, 99};
     Student std5("mostafa", 22, mygrades);
-    // cout << std5;
+    cout << std5;
 
     Student std8(21);
     // cout << std8;
+ Student std82(21);
+  Student std18(21);
+   
 
-     cout << "num of stds are " << Student::getTotalStudents()<<endl;
 
-    Student s7;
-    cin>>s7;
-
-    cout<<s7;
+      cout << "num of stds are " << Student::getTotalStudents()<<endl;
 
     return 0;
 }
